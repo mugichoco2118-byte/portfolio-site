@@ -382,6 +382,94 @@ dialog::backdrop{background:rgba(14,34,56,.55);backdrop-filter:blur(8px)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
 }
+
+/* =========================================================
+   LINE rich menu (phone + chat mockup)
+   ========================================================= */
+#line .sec-head{margin-bottom:clamp(24px,3vw,36px)}
+.line-note{margin:28px 0 0;font-size:13px;color:#8FA6B4;text-align:right}
+@media (max-width:1068px){.line-note{text-align:left}}
+.line-ui{display:grid;grid-template-columns:190px 1fr;gap:clamp(24px,3vw,44px);align-items:start}
+.line-wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,3.4vw,52px);align-items:center;min-width:0}
+.lphone{position:relative;height:min(calc(100svh - 100px),700px);width:auto;margin-inline:auto;aspect-ratio:9/19.3;border-radius:54px;padding:11px;background:linear-gradient(145deg,#3a3f47,#15181c 40%,#2b3036);box-shadow:0 0 0 2px #50565e inset,0 40px 80px rgba(0,0,0,.45)}
+.lphone::before{content:"";position:absolute;left:-3px;top:22%;width:3px;height:56px;border-radius:3px 0 0 3px;background:#2b3036;box-shadow:0 74px 0 #2b3036}
+.lphone::after{content:"";position:absolute;right:-3px;top:27%;width:3px;height:88px;border-radius:0 3px 3px 0;background:#2b3036}
+.lscreen{position:relative;height:100%;border-radius:44px;overflow:hidden;background:#8CA6CB;display:flex;flex-direction:column;font-family:var(--jp);color:#111;letter-spacing:0}
+.lscreen .island{position:absolute;top:10px;left:50%;translate:-50% 0;width:31%;height:27px;border-radius:20px;background:#000;z-index:3}
+.l-status{flex:none;height:46px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 26px 6px 32px;background:#fff;font:600 14px/1 Inter,sans-serif}
+.l-status .ic{display:flex;gap:5px;align-items:center}
+.l-status svg{height:11px;width:auto}
+.l-head{flex:none;height:46px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#fff;border-bottom:1px solid #e6e6e6;font-size:15px;font-weight:700}
+.l-head .back{font-size:22px;line-height:1;color:#111;font-weight:400}
+.l-head .name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l-head .name small{display:inline-block;margin-left:4px;width:14px;height:14px;border-radius:50%;background:#2F6FE4;vertical-align:-1px;position:relative}
+.l-head .name small::after{content:"";position:absolute;left:4px;top:2.5px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;rotate:45deg}
+.l-head .acts{display:flex;gap:14px;color:#333}
+.l-head .acts svg{width:19px;height:19px}
+.l-chat{flex:1;overflow-y:auto;padding:14px 12px 10px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none}
+.l-chat::-webkit-scrollbar{display:none}
+.l-date{align-self:center;background:rgba(0,0,0,.18);color:#fff;font-size:11px;font-weight:700;border-radius:980px;padding:2px 10px}
+.l-row{display:flex;gap:7px;align-items:flex-end;max-width:92%}
+.l-row .av{flex:none;align-self:flex-start;width:32px;height:32px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font:800 11px/1 Inter,sans-serif;letter-spacing:-.02em}
+.l-row .who{font-size:10.5px;color:#fff;margin:0 0 3px 2px;text-shadow:0 1px 1px rgba(0,0,0,.15)}
+.l-bub{background:#fff;border-radius:17px;padding:8px 12px;font-size:13px;line-height:1.6;font-weight:500;word-break:break-word}
+.l-time{flex:none;font-size:9.5px;color:rgba(255,255,255,.95);line-height:1.3;text-align:right}
+.l-row.me{align-self:flex-end;flex-direction:row-reverse}
+.l-row.me .l-bub{background:#8DE055}
+.l-row.me .l-time{text-align:right}
+.l-row.me .l-time span{display:block}
+.l-card{background:#fff;border-radius:17px;overflow:hidden;width:200px;font-size:12.5px;line-height:1.55}
+.l-card .hd{background:#111;color:#fff;padding:12px 14px;font:700 13px/1.4 var(--jp)}
+.l-card .hd b{display:block;font:400 22px/1 var(--display);letter-spacing:.06em;color:#fff;margin-bottom:4px}
+.l-card p{margin:0;padding:10px 14px}
+.l-card .bt{display:block;border-top:1px solid #eee;padding:9px;text-align:center;color:#2F6FE4;font-weight:700}
+.l-new{animation:lpop .35s var(--ease) both}
+@keyframes lpop{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+.l-rich{flex:none;background:#fff;position:relative}
+.l-rich .menu{position:relative;line-height:0;background:#000}
+.l-rich .menu img{width:100%}
+.l-rich .hot{position:absolute;border:0;padding:0;background:transparent;cursor:pointer;border-radius:4px;transition:background .15s}
+.l-rich .hot:hover{background:rgba(255,255,255,.12)}
+.l-rich .hot:active{background:rgba(255,255,255,.25)}
+.l-bar{display:flex;align-items:center;height:40px;padding:0 0 0 14px;border-top:1px solid #e6e6e6;font-size:13px;font-weight:700;color:#111}
+.l-bar svg{width:20px;height:20px;color:#444}
+.l-bar span{flex:1;text-align:center;margin-left:-34px}
+.l-bar span::after{content:" ▾";font-size:10px}
+.l-home{height:22px;display:grid;place-items:center;background:#fff}
+.l-home::before{content:"";width:36%;height:5px;border-radius:5px;background:#111}
+.line-body .cat{font-size:14px;font-weight:800;color:var(--coral);letter-spacing:.06em}
+.line-body h3{margin:4px 0 14px;font-size:clamp(20px,2vw,25px);line-height:1.5;font-weight:900;color:#fff}
+.line-body .kv dt{background:var(--coral)}
+.line-body p{margin:0 0 10px;color:#D3E2E9;font-size:15px;line-height:1.8}
+.line-body .kv{margin-bottom:14px}
+.line-body .areas{list-style:none;margin:16px 0 18px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.line-body .areas li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius-s);padding:9px 12px;font-size:13px;line-height:1.55;color:#C6D7DF}
+.line-body .areas b{display:block;font-family:var(--display);font-size:17px;letter-spacing:.06em;color:#fff;font-weight:400}
+.l-tabs{display:flex;flex-direction:column;gap:6px;position:sticky;top:84px}
+.l-tabs .lbl{font-family:var(--display);font-size:16px;letter-spacing:.1em;color:#7F98A8;margin:0 0 4px 4px}
+.l-tab{display:flex;align-items:center;gap:10px;text-align:left;white-space:nowrap;border:1px solid rgba(255,255,255,.18);background:transparent;color:#D3E2E9;border-radius:12px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.l-tab:hover{border-color:#fff;color:#fff}
+.l-tab i{font:400 15px/1 var(--display);letter-spacing:.04em;color:#7F98A8;font-style:normal;width:18px}
+.l-tab[aria-selected="true"] i{color:#FFE0D6}
+.l-tab[aria-selected="true"]{background:var(--coral);border-color:var(--coral);color:#fff}
+.line-body .zoombtn{margin-top:4px;background:transparent}
+.line-body .zoombtn:hover{background:#fff}
+@media (max-width:1068px){
+  .line-ui{grid-template-columns:1fr;gap:20px}
+  .l-tabs{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gutter)*-1);padding:2px var(--gutter);-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--gutter),#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--gutter),#000 calc(100% - 40px),transparent)}
+  .l-tabs::-webkit-scrollbar{display:none}
+  .l-tabs .lbl{display:none}
+  .l-tab{flex:none;border-radius:980px}
+  .l-tab i{display:none}
+  .lphone{height:min(calc(100svh - 170px),640px)}
+}
+@media (max-width:900px){
+  .line-wrap{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:600px){
+  .line-body .areas{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.l-new{animation:none}}
 </style>
 </head>
 <body>
@@ -400,6 +488,7 @@ dialog::backdrop{background:rgba(14,34,56,.55);backdrop-filter:blur(8px)}
       <a href="#lp">LP</a>
       <a href="#mv">HPビジュアル</a>
       <a href="#ec">EC画像</a>
+      <a href="#line">LINE</a>
       <a href="#logo">ロゴ</a>
     </nav>
     <a class="btn btn-coral btn-s" href="#contact">相談する</a>
@@ -557,6 +646,19 @@ dialog::backdrop{background:rgba(14,34,56,.55);backdrop-filter:blur(8px)}
   </div>
 </section>
 
+<!-- ===================== LINE Rich Menu ===================== -->
+<section class="sec on-navy" id="line">
+  <div class="wrap">
+    <div class="sec-bar rv"><span class="en">LINE RICH MENU</span></div>
+    <div class="sec-head"><h2 class="h-l rv d1">LINEリッチメニュー</h2><p class="lead rv d2">公式LINEのトーク画面下に常に表示されるメニューです。実際のスマホ画面に当てはめています。メニューをタップすると、トークの動きを体験できます。</p></div>
+    <div class="line-ui">
+      <div class="l-tabs" id="lineTabs" role="tablist" aria-label="リッチメニューの切り替え" hidden></div>
+      <div class="line-wrap" id="lineBlock"></div>
+    </div>
+    <p class="line-note">※実際の名称はお客様の情報のため表記を控えております。</p>
+  </div>
+</section>
+
 <!-- ===================== Logo ===================== -->
 <section class="sec" id="logo">
   <div class="wrap">
@@ -647,6 +749,118 @@ const FORM_ENDPOINT = ""; // ← Formspreeなどで発行した送信先URL（�
 
 const DATA = {"cases":[{"id":"manekuru","group":"case","num":"No.01","title":"プログラミングスクール 無料オープンキャンパスLP","tag":"LP・Web広告","client":"マネクル様 LPコンペ採用作品（原稿・写真はクライアント支給）","spec":"LP（スマホ向け縦長・全ページ）","lp":"images/manekuru-lp.jpg","main":[{"src":"images/manekuru-lp.jpg","cap":"LP全体"}],"headline":"コンペで採用された5本のLPのうち、実際の広告運用で成約率1位","story":"クライアントから支給されたのは、Wordに貼られた文章と写真のみ。そこからLP全体のデザインを担当し、コンペで採用された。実際の広告運用では、同時に採用された5本のLPの中で最も高い成約率を記録。同じ原稿でもデザインの力で成果が変わることを、数字で示せた事例。","points":["成約率1位（採用5本中）","デザインのみで成果に差","実際の広告運用で検証"],"subs":[],"brief":[["GOAL",["無料オープンキャンパス（LINE登録）への申込み獲得","広告から来た人の成約率を最大化する"]],["TARGET","本業を続けながら、未経験からプログラミングを学んでフリーランスや転職を目指したい社会人。"],["CONCEPT","文字だけの原稿を、見出し・強調・アイコン・図解で整理し、スマホでも流し読みで要点が入るデザインに。ファーストビューでは「未経験OK・時短学習・自宅学習」を大きく見せ、視線が上から下へ自然に流れる配置で、LINE登録ボタンまで迷わず読み進められるようにした。"],["RESULT",["コンペで採用された5本のLPのうち、実際の広告運用で成約率1位"]]],"credit":"デザイン（原稿・写真はクライアント支給）","note":""},{"id":"gyoza","group":"case","num":"No.02","title":"東京餃子楼 ECサイトのメインビジュアル・商品ページ","tag":"食品・ECサイト","client":"東京餃子楼様","spec":"トップページ メインビジュアル（PC・スマホ連動）・商品ページ画像一式","main":[{"src":"images/gyoza-sp.jpg","cap":"トップページ メインビジュアル（スマホ版）"}],"headline":"ブランドの世界観を保ったまま、トップページから購入までを1本のストーリーで設計","story":"トップページのメインビジュアルで「銘柄豚 岩中豚100%」「無添加野菜」という素材の強みを示し、詳細・通販ページへの遷移を促した。遷移先の商品ページでは、メインビジュアルと同じ世界観の商品サムネイルに続けて、岩中豚と国産野菜の強み、他社との比較表、店舗の歴史までを一つの流れとして構成。デザインだけでなく、売上をつくるための構成・ライティングまで一貫して担当した。","points":["トップから購入までの導線","比較表で違いを見える化","構成・ライティングまで一貫"],"subs":[{"src":"images/gyoza-pc.jpg","cap":"メインビジュアル（PC版）","desc":"横長・縦長のどちらでも中央の文字が読めるよう、写真と文字の配置をデバイスごとに調整。","wide":true},{"src":"images/gyoza-ec.jpg","cap":"商品ページ画像","desc":"商品サムネイル、岩中豚の強み、国産野菜・小麦、比較表、店舗の歴史、ポイント還元までを順に見せる構成。","wide":true}],"brief":[["GOAL",["サイト訪問者に店舗とブランドを知ってもらう","「岩中豚」「無添加野菜」という素材の強みを伝え、詳細・通販ページへの遷移数を増やす","商品ページで違いを伝え、購入意欲を高める"]],["TARGET","素材や添加物にこだわり、自宅でも本格的な餃子を家族で楽しみたい人。"],["CONCEPT","食欲をそそる赤（暖色）をベースに、楽しさやワクワク感を演出するイエローをアクセントに配色。PC版の横長・スマホ版の縦長それぞれで中央の文字の読みやすさを保ちつつ、主役の餃子の写真が最も引き立つようにレイアウトを調整した。"]],"credit":"ディレクション／企画・構成・ライティング／デザイン","note":""},{"id":"udon","group":"case","num":"No.03","title":"子ども応援チケット 新規販促プロモーション","tag":"店舗ブランディング・集客","client":"讃岐うどん やまと（うどん大和・東京都板橋区）","spec":"A1ポスター・A4チラシ2種・応援チケット／台紙","main":[{"src":"images/udon-poster.jpg","cap":"A1ポスター（メイン）"}],"headline":"子ども応援チケットで親子連れの来店きっかけをつくり、リピートにつなげる店舗販促","story":"会社員男性が中心だった客層に、親子連れを呼び込むための施策として「子ども応援チケット」を企画。店頭のA1ポスターと、「使う人」「寄付で買う人」それぞれに向けた2種のチラシで来店のきっかけをつくった。アプリのスタンプカード（貯めると天ぷら無料）と組み合わせて再来店につなげ、客単価の向上とリピート来店の促進に貢献した。","points":["親子連れの新規来店","利用と寄付の循環","スタンプカードでリピート"],"subs":[{"src":"images/udon-flyer-a.jpg","cap":"A4チラシ｜支援者向け","desc":"「一緒に応援してください」と寄付購入をお願いする版。うどん小1杯500円から応援できることを明記。","wide":false},{"src":"images/udon-flyer-b.jpg","cap":"A4チラシ｜利用者向け","desc":"「チケットを使ってください」と親子での来店を促す版。使い方を3コマで見せ、「うどん小1杯無料」を大きく。","wide":false},{"src":"images/udon-ticket.jpg","cap":"子ども応援チケットと台紙（見本）","desc":"実際に使っていたチケット。台紙に貼り、感謝の気持ちを書いて店内に掲示できる。","wide":false},{"src":"images/udon-store.jpg","cap":"実店舗での掲載風景","desc":"店頭にポスター、店内の窓一面に応援チケットが並ぶ。（写真：食べログより引用）","wide":false}],"brief":[["GOAL",["新規客の獲得","客単価アップ","地域の子育て応援施策を知ってもらい、「利用する人」と「寄付で買う人」の循環をつくる"]],["TARGET","保育園のお迎え帰りで疲れているママ・パパ（利用者）と、取り組みに共感してくれる店舗近くの住民・事業者（支援者）。メインの客層だった会社員男性以外の、親子連れを取り込む。"],["CONCEPT","A1ポスター（グリーン）は、お迎え後にクタクタのママが「気になる」「立ち止まって読みたくなる」ことを目指し、「ごはんの用意も片付けもしなくていい。」と語りかけた。A4チラシ（水玉柄）は「チケットを使ってね」「チケットを買って寄付してね」の2パターンを企画・ライティングし、店舗近くの不動産屋・小児科・歯医者・保育園などにポスティング。親子連れを取り込む店舗のトータルディレクションを行った。"]],"credit":"ディレクション／企画・構成・ライティング（すべてのキャッチコピー・文章）／チラシデザイン","note":"※ 本店舗は移転・リニューアルのため現在は閉店し、オーナー様は別の場所で新店舗を盛況に営業されています。"},{"id":"noguchi","group":"case","num":"No.04","title":"オーガニック八百屋 販促・SDGs企画","tag":"地域循環プロジェクト・販促","client":"京都の野菜専門店 マルシェノグチ","spec":"A4チラシ2種・新聞メディア掲載","main":[{"src":"images/noguchi-kids.jpg","cap":"子ども応援スムージー チラシ"}],"headline":"ECサイト構築からメディア取材獲得までつなげた店舗ブランディング","story":"ツクツク！でのECサイト立ち上げから、店頭施策・ファン化施策までを一気通貫で伴走支援。店主様の想いを形にした「子ども応援チケット」を企画・発信した結果、SNSでの拡散やコミュニティ化にとどまらず、関西テレビ『となりの人間国宝さん』出演や『京都新聞』掲載など大きなメディア反響を獲得。リアル店舗からオンライン（定期宅配）への継続顧客の獲得を実現した。","points":["EC立ち上げから伴走","一気通貫ディレクション","メディア露出の獲得","店舗→定期宅配への導線"],"subs":[{"src":"images/noguchi-veg.jpg","cap":"旬のおまかせ野菜セット チラシ","desc":"実際の商品写真を使い、どんな野菜が届くのかイメージしやすいナチュラルなトーンに。","wide":false},{"src":"images/noguchi-news.jpg","cap":"京都新聞 掲載（2024年6月4日）","desc":"子ども応援スムージーの取り組みが紙面で紹介された。","wide":false}],"brief":[["GOAL",["旬のお野菜セットの新規定期購入の獲得","飲食店「うどん大和」で成功した地域貢献の仕組みを八百屋に横展開し、「子ども応援スムージー」として仕組み化・認知拡大する"]],["TARGET","安心できる有機野菜を食卓に取り入れたい家庭。子ども応援チラシは、すでに取り組みを知っている店舗周辺の住民・事業者。"],["CONCEPT","子育て応援チラシでは、チケットを手に笑う子どもたちの写真と「813杯提供」の実績で、取り組みが続いていることを可視化。配布先は仕組みを知っている方が多いため説明は割愛し、応援チケットの購入を促すことに絞った。"],["RESULT",["2024年、年間813杯のスムージーを子どもたちへ提供","『京都新聞』をはじめ複数のメディアに掲載","オーガニック検索からのサイト訪問をきっかけに、関西テレビ『よ～いドン！』の人気コーナー「となりの人間国宝さん」に出演。SEO対策が成果につながった"]]],"credit":"ディレクション／ECサイト立ち上げ支援（ツクツク！）／企画・構成・ライティング（すべてのキャッチコピー・文章）／デザイン","note":""},{"id":"corn","group":"case","num":"No.05","title":"高原とうもろこし「サニーショコラ」販促ツール","tag":"農業・販促","client":"信州 根羽村のとうもろこし農家","spec":"販促チラシ（表・裏）・美味しい食べ方ガイド・FAX注文用紙2種","main":[{"src":"images/corn-front.jpg","cap":"STEP 1｜販促チラシ 表面"}],"headline":"ターゲット別の3ステップ導線で、リピート率と顧客単価を最大化","story":"単発のチラシ配布で終わらせず、「認知・新規獲得」「同梱（美味しい食べ方・保存方法）」「定期便・リピート案内」という顧客育成シナリオにもとづき、3種類のツールを一括で提案。1つのクライアント様に対し、購入プロセスの各フェーズに合わせたデザインとコンテンツを展開し、LTV（顧客生涯価値）の向上に貢献した。","points":["顧客育成シナリオ設計","3種類の一括提案","LTV向上"],"subs":[{"src":"images/corn-back.jpg","cap":"STEP 1｜販促チラシ 裏面（認知・新規獲得）","desc":"根羽村の標高・寒暖差・森と水が甘さを育てることを、地図と3つの特徴で説明。","wide":false},{"src":"images/corn-guide.jpg","cap":"STEP 2｜美味しい食べ方と保存方法（商品に同梱）","desc":"イラストを多用し、調理法と保存方法が直感的にわかるガイドに。","wide":false},{"src":"images/corn-order-home.jpg","cap":"STEP 3｜FAX注文用紙・ご自宅用（リピート案内）","desc":"ご年配の方でも迷わず手書きできるよう、記入欄を広く確保。（振込先は伏せています）","wide":false},{"src":"images/corn-order-gift.jpg","cap":"STEP 3｜FAX注文用紙・贈答用（リピート案内）","desc":"お届け先が2件書けるよう「自宅用」と用紙を分けた。","wide":false}],"brief":[["GOAL",["購入者のリピート・口コミ促進","一件あたりの注文単価アップ","美味しい食べ方の提案","インターネットでの購入が苦手なシニア層からのFAX注文獲得"]],["TARGET","一度購入してくれたお客様（自宅用・贈答用のリピート）と、インターネットでの注文が苦手なシニア層。"],["CONCEPT","販促チラシでは、サニーショコラの魅力と、根羽村の高原と豊かな自然の中で育つからこそ生まれる甘みを表現。食べ方と保存方法のガイドはイラストで直感的に。FAX注文用紙は「自宅用」と「贈答用」を分け、十分な記入スペースを確保した。"]],"credit":"ディレクション／企画・構成・ライティング（キャッチコピー・文章作成）／チラシデザイン","note":""},{"id":"monokoto","group":"case","num":"No.06","title":"モノコトクリエ トップページ メインビジュアル","tag":"ホームページ制作・EC運営","client":"モノコトクリエ（まちのホームページ屋さん）","spec":"トップページ メインビジュアル 2パターン・ユーザー検証","main":[{"src":"images/monokoto-a.jpg","cap":"パターンA（スプラッシュ）"}],"headline":"2案をユーザー37名で検証し、主観ではなくユーザーの反応でデザインを決定","story":"クリエイティブ集団としての独自性・先進性を示すため、コンセプトの異なる2パターンを制作。実際のユーザー37名へのヒアリングで反応を定量・定性の両面から検証し、サイトの滞在時間と認知拡大に最も寄与するビジュアルを選んだ。","points":["2案の比較検証","ユーザー37名へのヒアリング","反応にもとづく意思決定"],"subs":[{"src":"images/monokoto-b.jpg","cap":"パターンB（レトロポップ）","desc":"イエロー背景とレトロな質感で、親しみやすさと楽しさを演出。","wide":true}],"brief":[["GOAL",["クリエイティブ集団としての独自性・先進性を示す","ターゲットの反応を検証し、滞在時間と認知拡大に最も寄与するビジュアルを選ぶ"]],["TARGET","新しい商品やサービスを売り出したい中小事業者・個人事業主。"],["CONCEPT","パターンA（スプラッシュ）は鮮やかなピンクとブルーで躍動感と先進性を表現し、検証ではターゲット層から高い評価と視覚的なインパクトを得た。パターンB（レトロポップ）はイエロー背景とレトロな質感で親しみやすさを演出。双方の検証を通じて、ユーザーのリアルな反応という事実にもとづいて最終デザインを決めた。"]],"credit":"ディレクション／企画・構成／デザイン／ユーザー検証","note":""},{"id":"olive","group":"flyer","num":"No.07","title":"最高峰EXVオリーブオイル 販促チラシ","tag":"調味料・販促","client":"株式会社ユーロパス × ファミリア・ズッカルディ","spec":"チラシ（表・裏）","main":[{"src":"images/olive-front.jpg","cap":"表面"}],"headline":"商品の付加価値を高め、EC・店頭での購買につなげる品質訴求","story":"一般的なオイルとの違い（無農薬栽培・早摘み・コールドプレス製法・母乳と同じオレイン酸）を裏面で6つの特長として整理し、高価格帯でも納得して購入いただけるストーリー構成を設計。「離乳食にそのまま使える」と具体的な使い道を示して購入のハードルを下げ、「家族の健康に投資するオイル」というコピーで毎日使い続ける理由を提示。表面に価格・送料無料・QRコードを集約し、手に取ったその場でECサイトへ進める導線をつくった。","points":["品質の差別化","脳科学にもとづく写真選び","その場でECへ進める導線"],"subs":[{"src":"images/olive-back.jpg","cap":"裏面","desc":"7年かけて開発した生産者の想いと、6つの特長をアイコンで整理。読む順に納得できる構成に。","wide":true}],"brief":[["GOAL",["国際コンテスト最優秀賞受賞・3つ星ホテル採用の生産者ズッカルディと、ユーロパス酒見さんのコラボ商品を国内で知ってもらう","ECサイトへの誘導"]],["TARGET","離乳食期の赤ちゃんを育てる家庭。子どもが口にするものの品質や安全性を大切にする保護者。"],["CONCEPT","ママは赤ちゃんの写真に惹かれやすいという脳科学的な傾向をふまえ、表面には赤ちゃんの笑顔の写真を大きく配置し、視線が商品と価格へ流れるように構成。そのうえで「世界最高峰の品質」という圧倒的な実績を表現。裏面では「我が子に安心して食べさせたい」と7年かけて開発した生産者の想いが、すぐに伝わるようにライティングした。高級感と親近感を両立させ、購入への納得感をつくっている。"],["RESULT",["このチラシを使い始めてから、卸先のお客様にも商品の特徴を伝えやすくなったと、クライアントから報告をいただいた"]]],"credit":"ディレクション／企画・構成・ライティング（すべてのキャッチコピー・文章）／チラシデザイン","note":"※ 紙面上の「送料無料」表記は制作当時のものです。現在のECサイトでは「1万円以上で送料無料」となっています。"},{"id":"hata","group":"flyer","num":"No.08","title":"端午の節句「名前旗」販売促進チラシ","tag":"伝統工芸品・通販","client":"京都西陣織元 もりさん","spec":"チラシ（片面）","main":[{"src":"images/hata.jpg","cap":"名前旗 チラシ"}],"headline":"オフライン配布からWeb・EC購入へのハードルを下げる導線設計","story":"安産祈願の名所・水天宮前での手渡し配布を想定し、認知にとどまらずECサイトでの注文獲得を狙った販促施策。高級感と信頼感を生むビジュアルに加え、購入時のサイズの不安や注文手順をステップ化して分かりやすく整理。Web購入への心理的な障壁を取り除く構成・ライティングを主導し、コンバージョン獲得に貢献した。","points":["オフライン→ECの導線設計","購入の不安を解消する構成","構成・ライティングを主導"],"subs":[],"brief":[["GOAL",["戌の日に水天宮前でプレママやご家族へ配布し、初節句を迎える家庭（親御様・祖父母様）に知ってもらう","豪華な購入者特典をフックに、ECサイトでの注文を獲得する"]],["TARGET","出産を控えたプレママとそのご家族。初めての節句を迎える家庭の親御様・祖父母様。"],["CONCEPT","ママやご家族が本能的に惹かれる赤ちゃんの笑顔の写真を主役に置き、視線が名前旗と価格・特典へ流れる配置に。京都西陣織や立体刺繍の「高級感・特別感」を伝えるため、和モダンで洗練された世界観に統一。購入時に迷いやすいサイズ感や注文手順をステップ形式で整理し、Web注文への心理的なハードルを下げる動線を設計した。"]],"credit":"ディレクション／企画・構成・ライティング（すべてのキャッチコピー・文章）／デザイン","note":""},{"id":"apple","group":"flyer","num":"No.09","title":"産地直送りんご 予約販売チラシ","tag":"農業・販促","client":"MORIMORI FARM（青森県弘前市）","spec":"チラシ（片面）・ロゴ","main":[{"src":"images/apple.jpg","cap":"予約販売チラシ"}],"headline":"産地・商品の差別化による購買意欲の喚起と、直販・ECへの導線","story":"他のりんごとの違い（味・こだわり・希少性）がひと目で伝わるキャッチコピーと構成で差別化。購入後の満足感をイメージさせるビジュアル展開により、贈答用・自分用の両方の需要を掘り起こし、直売所やECサイトでの注文獲得へと誘導した。","points":["商品の差別化","贈答用・自分用の需要喚起","直売所・ECへの導線"],"subs":[],"brief":[["GOAL",["数量限定の予約販売（5kg・4,000円）の注文獲得","樹齢80年の歴史やこだわりといった生産背景を伝え、ファンを増やす"]],["TARGET","旬の果物を産地から直接取り寄せたい家庭。つくり手の顔が見える食べものを選びたい人。"],["CONCEPT","りんごのシズル感を大胆に押し出しつつ、生産者の笑顔や岩木山の景色の写真を交えて「安心感・ブランドストーリー」を情緒的に表現。下部に価格やQRコードなどの必要情報をすっきり集約し、直感的に買いやすくした。"]],"credit":"ディレクション／企画・構成・ライティング（キャッチコピー・文章作成）／チラシ・ロゴデザイン","note":""},{"id":"rugby","group":"flyer","num":"No.10","title":"タグラグビーチーム 部員募集・体験会告知","tag":"スポーツ・部員募集","client":"都跡タグラグビークラブ","spec":"チラシ（片面）","main":[{"src":"images/rugby.jpg","cap":"部員募集チラシ"}],"headline":"保護者・子どものハードルを下げ、認知と体験参加を獲得","story":"「怪我をしそう」「難しそう」という保護者の懸念を払拭するため、安全性の高さと楽しさを前面に出した親しみやすい構成を提示。子どもが直感的に「楽しそう！」と感じるビジュアルと、保護者が安心して体験会に参加させられる情報設計で、新規部員の獲得と体験参加への誘導に貢献した。","points":["保護者の不安を解消","体験会への誘導","新規部員の獲得"],"subs":[],"brief":[["GOAL",["地域の小学生と保護者への認知拡大","体験会への参加と、新規入部者の獲得"]],["TARGET","地域の小学1〜6年生と、入部を検討するその保護者。"],["CONCEPT","子どもたちの躍動感あふれる写真をメインに配し、チームの「楽しさ」と「活気」を直感的にアピール。保護者が最も気にする「対象学年」「費用」「練習日時」などの必須情報を明確に整理し、親しみやすさと安心感を両立させた。"]],"credit":"ディレクション／企画・構成・ライティング（キャッチコピー・文章作成）／デザイン","note":""}],"lp":{"src":"images/logical-cooking-lp.jpg","cat":"料理教室・無料メール講座","title":"東大式ロジカルクッキング 無料メール講座LP","credit":"ライティング／デザイン／集客導線設計／ロゴデザイン","desc":["「感覚やセンスに頼らなくても料理は上達する」という講座の考え方を軸に、メディア掲載実績 → 料理の悩み → 解決策 → 選ばれる理由 → お客さまの声 → 登録特典 → 開発者メッセージの順に構成。無料メール講座への登録ボタンを複数の位置に置き、読み進めた先で迷わず申し込めるようにした。","講座のロゴ「Logical Cooking」も制作し、LPとロゴで世界観を揃えた。"],"url":"https://yukakosakai.com/logical_cooking/","urlText":"yukakosakai.com/logical_cooking/"},"mv":[{"cat":"いちご狩り体験予約・通販","title":"大谷農園様 トップページ","shots":[{"src":"images/otani-pc.jpg","cap":"大谷農園 PC版"},{"src":"images/otani-sp.jpg","cap":"大谷農園 スマホ版"}],"rows":[["目的","いちご狩りのシーズンオープンに合わせた新規予約の獲得と、ファミリー層・観光客への認知拡大。"],["工夫","主役のいちごの「みずみずしさ」を最優先に、大粒のいちごを大胆に配置。子育て世代やカップルが「行ってみたい」と直感的に思える安心感とワクワク感を両立した。"]],"link":null,"pair":true},{"cat":"観光サイト","title":"古都奈良おでかけ旅ガイド","shots":[{"src":"images/mv-nara.jpg","cap":"古都奈良おでかけ旅ガイド PC・スマホ"}],"rows":[["目的","奈良の観光情報・おでかけプランを探す人の目を引き、メディアとしての認知度と回遊率を上げる。"],["工夫","奈良の歴史と自然を感じる落ち着いたアースカラーの和モダン。文字を中央に、左右に旅の場面を置き、PC・スマホどちらでトリミングされてもキャッチコピーが読めるよう調整した。ロゴも制作。"]],"link":null,"pair":false},{"cat":"オンライン講座","title":"オンライン腸活講座","shots":[{"src":"images/mv-choukatsu.jpg","cap":"オンライン腸活講座 PC・スマホ"}],"rows":[["目的","健康意識の高い層に知ってもらい、講座への申込みにつなげる。"],["工夫","新鮮な食材のシズル感を主役に、ナチュラルで清潔感のある世界観に。PC・スマホの両方でキャッチコピーとレイアウトが崩れないよう設計した。"]],"link":null,"pair":false},{"cat":"オンラインレッスン","title":"ロースイーツ オンラインレッスン","shots":[{"src":"images/mv-rawsweets.jpg","cap":"ロースイーツ オンラインレッスン PC版"}],"rows":[["目的","ブランドの「幸福感」「上質さ」を伝え、女性のターゲット層の興味を引く。"],["工夫","淡いピンクのグラデーションとスイーツの配置を融合。余白を大胆に使った上品な文字配置で、大人かわいい世界観を表現した。"]],"link":null,"pair":false},{"cat":"ジュエリー","title":"アクセサリー作家さん","shots":[{"src":"images/mv-accessory.jpg","cap":"アクセサリー作家さん PC・スマホ"}],"rows":[["目的","高価格帯のジュエリーを求める人に向けて、ブランドの信頼感をつくる。"],["工夫","天然石ジュエリーの輝きを引き立てるミニマルなレイアウト。PC・スマホそれぞれで、静けさの中にある高級感を表現した。"]],"link":null,"pair":false},{"cat":"エステサロン","title":"横浜のエステサロン","shots":[{"src":"images/mv-esthe.jpg","cap":"エステサロン PC版 2パターン"}],"rows":[["目的","抜け感がなく重たい印象だった既存の自社サイトを改善し、女性が親しみを持ちやすいサロンに見せる。"],["工夫","余白を活かした軽やかなトーンに一新。「バイバイ、辛かったダイエット。」のコピーとともに、辛くないダイエットができることを印象づけた。"]],"link":null,"pair":false},{"cat":"ファッションスタイリスト","title":"ファッションスタイリスト MAYA様","shots":[{"src":"images/mv-maya.jpg","cap":"ファッションスタイリスト PC版"}],"rows":[["目的","スタイリストとしての世界観とセンスを、ひと目で伝える。"],["工夫","雑誌から出てきたようなファッショナブルなデザインを意識。MAYAさんのベースカラーであるブラックを基調にまとめた。"]],"link":null,"pair":false},{"cat":"Web集客支援","title":"TipSeed","shots":[{"src":"images/mv-tipseed.jpg","cap":"TipSeed PC・スマホ"}],"rows":[["目的","中小企業が集客の悩みを気軽に相談できる窓口として、信頼してもらう。"],["工夫","集客施策を手軽に取り入れられる親しみやすさと、「プロに任せられる」と感じる信頼感を両立したデザインにした。"]],"link":null,"pair":false},{"cat":"伝統工芸品・通販","title":"京都西陣織元 もりさん","shots":[{"src":"images/mv-morisan.jpg","cap":"もりさん PC・スマホ"}],"rows":[["目的","孫や子どもへの節句・お祝いに贈るのにふさわしい商品であることを伝える。"],["工夫","経済産業大臣指定伝統的工芸品 西陣織『伝統工芸士』の技が光る特別な贈り物であることを、重厚感のあるデザインで表現した。"]],"link":{"href":"#hata","text":"名前旗チラシ（No.08）と同じクライアントです。紙とWebで世界観を揃えています。"},"pair":false}],"ec":[{"cat":"農園・通販","title":"大谷農園様 通販商品ページ画像","shots":[{"src":"images/otani-ec.jpg","cap":"大谷農園 通販商品ページ画像"}],"rows":[["内容","無添加いちご酵素シロップと芋かりんとうの商品画像。成分・原材料の見せ方、かんたんレシピ、製造工程の写真まで、購入前の不安を順に解消する構成にした。"]],"link":{"href":"#mv","text":"同じ農園のトップページも制作しています。"},"pair":false},{"cat":"食品・ECサイト","title":"東京餃子楼様 商品ページ画像","shots":[{"src":"images/gyoza-ec.jpg","cap":"東京餃子楼 商品ページ画像"}],"rows":[],"link":{"href":"#gyoza","text":"詳しい設計のねらいは、代表事例 No.02 に掲載しています。"},"pair":false}],"logoProc":{"title":"おむすびカフェ 皐月屋 伏見宿｜5つの方向性を提案し、案2を採用","desc":"親しみやすさ、和の上品さ、モダン、筆文字など、方向性の違う5案を用意し、クライアントと一緒に比較しながらお店の世界観を決めていきました。","items":[{"src":"images/satsukiya-1.png","cap":"案1","adopted":false},{"src":"images/satsukiya-2.png","cap":"案2","adopted":true},{"src":"images/satsukiya-3.png","cap":"案3","adopted":false},{"src":"images/satsukiya-4.png","cap":"案4","adopted":false},{"src":"images/satsukiya-5.png","cap":"案5","adopted":false}]},"logos":[{"src":"images/logo-logical-cooking.png","cap":"東大式ロジカルクッキング"},{"src":"images/logo-nara-guide.png","cap":"古都奈良おでかけ旅ガイド"},{"src":"images/logo-monokoto.png","cap":"モノコトクリエ"},{"src":"images/logo-sekka.png","cap":"石華工房"},{"src":"images/logo-seo-monsters.png","cap":"SEO MONSTERS"},{"src":"images/logo-ogawa-photo.png","cap":"Ogawa Photo Works"},{"src":"images/logo-kamimura.png","cap":"不登校児ゼロ教師 かみむらこうすけ"}]};
 
+// タブ切替型（動物病院）の共通タブ。page: 切り替え先の画像番号
+const VET_TABS = [
+  {en:"TAB", label:"予約する", page:0, box:[0,0,25,10.91]},
+  {en:"TAB", label:"病院について", page:1, box:[25,0,25,10.91]},
+  {en:"CONSULT", label:"ペットの相談", reply:{en:"CONSULT", title:"ペットの相談", text:"気になる症状を写真付きで送ってください。診察が必要かどうかをお返事します。", btn:"相談する"}, box:[50,0,25,10.91]},
+  {en:"FAQ", label:"よくある質問", reply:{en:"FAQ", title:"よくある質問", text:"予約なしでも診てもらえる？ 支払い方法は？など、よくある質問です。", btn:"質問を見る"}, box:[75,0,25,10.91]}
+];
+/* LINEリッチメニュー：1件 = 1オブジェクト。画像が増えたら下に追加してください。
+   areas（タップできる範囲）は省略可。box は [左, 上, 幅, 高さ]（画像に対する％） */
+DATA.line = [
+  {
+    tab: "ボイトレ教室",
+    src: "images/line-richmenu-vt.png",
+    cat: "ボイトレ教室・公式LINE",
+    title: "ボイトレ教室向け 公式LINE リッチメニュー",
+    account: "VOICE TRAINING",
+    avatar: "VT",
+    barLabel: "メニュー",
+    credit: "リッチメニュー設計・デザイン",
+    desc: [
+      "友だち追加した人が、トーク画面から迷わず次の行動に進めるよう、メニューを「レッスン予約」「インストラクター」「スタジオ情報」「ボイス診断」の4つに絞って構成。",
+      "いちばん成果につながる「レッスン予約」は、反転配色の大きなボタンにして目立たせ、スクールの世界観は上部のモノクロ写真とロゴで伝えています。"
+    ],
+    greeting: [
+      "友だち追加ありがとうございます！🎤",
+      "下のメニューから、レッスンのご予約やボイス診断ができます。気になるボタンをタップしてみてください。"
+    ],
+    areas: [
+      {en:"CONTACT", label:"レッスン予約", note:"反転配色の大きなボタンで、予約へ最短で進める", box:[68.6,2.6,29.8,47.4],
+       reply:{en:"CONTACT", title:"レッスン予約", text:"ご希望の日時を選んで、そのままレッスンを予約できます。", btn:"予約ページを開く"}},
+      {en:"INSTRUCTOR", label:"インストラクター", note:"講師の顔ぶれと得意ジャンルを確認できる", box:[1.8,53.7,29.4,42.8],
+       reply:{en:"INSTRUCTOR", title:"インストラクター紹介", text:"在籍インストラクターのプロフィールと得意ジャンルをご紹介します。", btn:"一覧を見る"}},
+      {en:"STUDIO", label:"スタジオ情報", note:"場所・アクセスを事前に確認できる", box:[35.5,53.7,29.4,42.8],
+       reply:{en:"STUDIO", title:"スタジオ情報", text:"スタジオの場所・アクセス・設備をご案内します。", btn:"スタジオ情報を見る"}},
+      {en:"DIAGNOSIS", label:"ボイス診断", note:"気軽に試せる入口として、診断をメニューに常設", box:[69.1,53.7,29.4,42.8],
+       reply:{en:"DIAGNOSIS", title:"ボイス診断", text:"いくつかの質問に答えるだけで、あなたの声のタイプがわかります。", btn:"診断をはじめる"}}
+    ]
+  },
+  {"tab":"フォトスタジオ","src":"images/line-richmenu-shichigosan.jpg","cat":"写真スタジオ・公式LINE","title":"フォトスタジオ 七五三キャンペーン 公式LINE リッチメニュー","account":"フォトスタジオ","avatar":"写","barLabel":"メニュー","credit":"企画・設計・デザイン","desc":["七五三シーズンに合わせたキャンペーン用のリッチメニュー。お子さまの笑顔の写真を背景いっぱいに使い、「選べる豪華5つの特典」で予約の後押しをしています。","いちばん押してほしい「撮影予約」だけをミントの濃い色にし、ほかのボタンは写真が透ける淡い色に。季節感と押しやすさを両立させました。"],"greeting":["友だち追加ありがとうございます📷","七五三キャンペーン実施中です。撮影のご予約は、下のメニューからどうぞ。"],"areas":[{"en":"CAMPAIGN","label":"七五三キャンペーン","note":"写真と「5つの特典」で、キャンペーンの魅力を伝える","reply":{"en":"CAMPAIGN","title":"七五三キャンペーン","text":"選べる5つの特典の内容と、キャンペーン期間をご案内します。","btn":"特典を見る"},"box":[0,0,66,52]},{"en":"RESERVE","label":"撮影予約","note":"唯一の濃い色で、最優先の行動に","reply":{"en":"RESERVE","title":"撮影予約","text":"ご希望の日時とプランを選んで、撮影を予約できます。","btn":"予約する"},"box":[67.4,4.5,29.2,42.9]},{"en":"VOICE","label":"お客さまの声","note":"実際に撮影した家族の声で安心感を","reply":{"en":"VOICE","title":"お客さまの声","text":"撮影されたご家族からいただいた感想をご紹介します。","btn":"声を見る"},"box":[3.3,52.6,29.3,42.9]},{"en":"SERVICE","label":"サービス一覧","note":"プランと料金をまとめて確認","reply":{"en":"SERVICE","title":"サービス一覧","text":"撮影プランと料金の一覧です。","btn":"一覧を見る"},"box":[35.4,52.6,29.3,42.9]},{"en":"GALLERY","label":"撮影実績","note":"仕上がりの写真で「ここで撮りたい」を後押し","reply":{"en":"GALLERY","title":"撮影実績","text":"これまでに撮影した七五三の写真をご覧いただけます。","btn":"写真を見る"},"box":[67.4,52.6,29.3,42.9]}]},
+  {"tab":"英会話レッスン","src":"images/line-richmenu-kids-english.jpg","cat":"こども英会話教室・公式LINE","title":"こども英会話 春の無料体験 公式LINE リッチメニュー","account":"こども英会話教室","avatar":"EN","barLabel":"メニュー","credit":"企画・設計・デザイン","desc":["春の入会シーズンに向けた、無料体験レッスンの申込み専用のリッチメニュー。画面の約3分の2を使って「お申込みはココをタップ」と押す場所をはっきり伝えています。","手描きタッチの子どもたちのイラストとやわらかい水彩の背景で、はじめての英語でも楽しく通えそうな雰囲気をつくりました。"],"greeting":["友だち追加ありがとうございます🌸","春の無料体験レッスンを受付中です。お申込みは、下のメニューの大きなボタンからどうぞ。"],"areas":[{"en":"FREE TRIAL","label":"春の無料体験レッスン","note":"「ココをタップ」の一言で、押す場所を迷わせない","reply":{"en":"FREE TRIAL","title":"春の無料体験レッスン","text":"お子さまの年齢とご希望の日時を選んでお申し込みください。","btn":"申し込む"},"box":[0,0,67,100]},{"en":"HOMEPAGE","label":"ホームページ","note":"教室の詳しい情報はホームページへ","reply":{"en":"HOMEPAGE","title":"ホームページ","text":"教室の雰囲気や講師の紹介は、ホームページでご覧いただけます。","btn":"ホームページを開く"},"box":[69.1,5.9,28.2,41.8]},{"en":"SERVICE","label":"サービス一覧","note":"コースと料金をまとめて確認","reply":{"en":"SERVICE","title":"サービス一覧","text":"年齢別のコースと料金の一覧です。","btn":"一覧を見る"},"box":[69.1,52.4,28.2,41.8]}]},
+  {"tab":"うどん屋さん","src":"images/line-richmenu-udon.jpg","cat":"讃岐うどん店・公式LINE","title":"うどん屋さん 公式LINE リッチメニュー","account":"讃岐うどん","avatar":"う","barLabel":"メニュー","credit":"企画・設計・デザイン","desc":["上段は、うどんの写真と縦書きのコピーで「本場 香川の讃岐うどん」の魅力を伝えるブランドエリア。下段に「子ども応援チケット」「今月のクーポン」「アクセス」を並べました。","和柄と筆文字、写真とイラストを組み合わせ、お店の温かみと本格さが同時に伝わるようにしています。"],"greeting":["友だち追加ありがとうございます！🍜","今月のクーポンや、子ども応援チケットのご案内は下のメニューからどうぞ。"],"areas":[{"en":"BRAND","label":"讃岐うどんについて","note":"写真と縦書きのコピーで、本場の味を伝える","reply":{"en":"BRAND","title":"讃岐うどんについて","text":"本場 香川の技術でつくる、もちもちの生うどんのこだわりをご紹介します。","btn":"こだわりを見る"},"box":[0,0,100,51]},{"en":"TICKET","label":"子ども応援チケット","note":"お店の取り組みを、親しみやすいイラストで紹介","reply":{"en":"TICKET","title":"子ども応援チケット","text":"子ども応援チケットの使い方と、応援の方法をご案内します。","btn":"詳しく見る"},"box":[1.7,53.1,31.4,44.8]},{"en":"COUPON","label":"今月のクーポン","note":"「天ぷら2つ」を筆文字で大きく、来店理由をつくる","reply":{"en":"COUPON","title":"今月のクーポン","text":"今月は、お好きな天ぷらを2つサービスします。","btn":"クーポンを使う"},"box":[34.4,53.1,31.2,44.8]},{"en":"ACCESS","label":"アクセス","note":"店構えの写真で、初めてでも見つけやすく","reply":{"en":"ACCESS","title":"アクセス","text":"お店までの道順と、営業時間のご案内です。","btn":"地図を見る"},"box":[67,53.1,31.5,44.8]}]},
+  {
+    tab: "製造業",
+    src: "images/line-richmenu-manufacturing.png",
+    cat: "製造業・公式LINE",
+    title: "製造業向け 公式LINE リッチメニュー",
+    account: "HOSHIMI精工",
+    avatar: "HS",
+    barLabel: "メニュー",
+    credit: "企画・設計・デザイン",
+    desc: [
+      "BtoBの製造業では、LINEは「気軽に問い合わせできる窓口」。図面のやり取りや見積りの相談を、メールより手軽に始めてもらうことをゴールに設計しました。",
+      "最も成果に直結する「お見積り依頼」だけをオレンジで反転させ、残りは製図用紙のような方眼とトンボで、精密加工の会社らしい几帳面さを表現しています。"
+    ],
+    greeting: [
+      "友だち追加ありがとうございます。HOSHIMI精工です。",
+      "試作1個からの精密加工のご相談、図面をお送りいただくだけでのお見積りに対応しています。下のメニューからどうぞ。"
+    ],
+    areas: [
+      {en:"PRODUCTS", label:"製品・技術", note:"対応できる加工・設備を一覧で", box:[0,0,33.33,50],
+       reply:{en:"PRODUCTS", title:"製品・技術紹介", text:"対応している加工方法と保有設備をご紹介します。", btn:"技術紹介を見る"}},
+      {en:"WORKS", label:"加工事例", note:"実例で「頼めること」を伝える", box:[33.33,0,33.33,50],
+       reply:{en:"WORKS", title:"加工事例", text:"業種別・材質別の加工事例をまとめています。", btn:"事例を見る"}},
+      {en:"ESTIMATE", label:"お見積り依頼", note:"唯一の反転色で、最優先の行動に", box:[66.67,0,33.33,50],
+       reply:{en:"ESTIMATE", title:"お見積り依頼", text:"数量・材質・希望納期をご入力ください。担当者からご連絡します。", btn:"見積りフォームへ"}},
+      {en:"DRAWING", label:"図面で相談", note:"図面を送るだけで相談できる手軽さ", box:[0,50,33.33,50],
+       reply:{en:"DRAWING", title:"図面で相談", text:"このトークに図面の写真やPDFを送ってください。", btn:"送り方を見る"}},
+      {en:"FACTORY", label:"工場見学", note:"取引前の不安を、見学で解消", box:[33.33,50,33.33,50],
+       reply:{en:"FACTORY", title:"工場見学", text:"ご希望の日時を選んで、見学をお申し込みいただけます。", btn:"見学を申し込む"}},
+      {en:"RECRUIT", label:"採用情報", note:"採用の入口も同じアカウントに集約", box:[66.67,50,33.33,50],
+       reply:{en:"RECRUIT", title:"採用情報", text:"現在募集中の職種と、働く人のインタビューです。", btn:"採用情報を見る"}}
+    ]
+  },
+  {
+    tab: "セミナー",
+    src: "images/line-richmenu-seminar.png",
+    cat: "セミナー業・公式LINE",
+    title: "セミナー運営向け 公式LINE リッチメニュー",
+    account: "NEXT STEP 経営ゼミ",
+    avatar: "NS",
+    barLabel: "メニュー",
+    credit: "企画・設計・デザイン",
+    desc: [
+      "セミナー集客のLINEでやることは一つ、「次回の予約」。上半分をまるごと予約ボタンにし、どこを押しても申込みに進めるようにしました。",
+      "下段は予約を後押しする情報（日程・講師・アーカイブ）に絞り、明朝体とゴールドで、経営者向けの落ち着いた信頼感を出しています。"
+    ],
+    greeting: [
+      "友だち登録ありがとうございます。NEXT STEP 経営ゼミ事務局です。",
+      "毎月、参加無料のオンラインセミナーを開催しています。次回のご予約は、下のメニューからどうぞ。"
+    ],
+    areas: [
+      {en:"RESERVE", label:"セミナーを予約", note:"上半分すべてを予約ボタンに", box:[0,0,100,52.3],
+       reply:{en:"RESERVE", title:"次回セミナーのご予約", text:"参加無料・オンライン開催です。ご希望の回を選んでください。", btn:"予約する"}},
+      {en:"SCHEDULE", label:"開催日程", note:"今後の開催日をまとめて確認", box:[0,52.3,33.33,47.7],
+       reply:{en:"SCHEDULE", title:"開催日程", text:"今後3か月の開催予定とテーマの一覧です。", btn:"日程を見る"}},
+      {en:"SPEAKER", label:"講師紹介", note:"誰から学べるかで、参加を後押し", box:[33.33,52.3,33.33,47.7],
+       reply:{en:"SPEAKER", title:"講師紹介", text:"講師のプロフィールと、これまでの登壇テーマです。", btn:"プロフィールを見る"}},
+      {en:"ARCHIVE", label:"アーカイブ", note:"見逃した人の受け皿をつくる", box:[66.67,52.3,33.33,47.7],
+       reply:{en:"ARCHIVE", title:"アーカイブ動画", text:"過去のセミナーの一部を動画で公開しています。", btn:"動画を見る"}}
+    ]
+  },
+  {"tab":"美容サロン","src":"images/line-richmenu-salon.png","cat":"美容室・ヘアサロン・公式LINE","title":"ヘアサロン向け 公式LINE リッチメニュー","account":"hair salon MIRUÉ","avatar":"MI","barLabel":"メニュー","credit":"企画・設計・デザイン","desc":["サロンのLINEで最も多い行動は「予約」と「クーポンの確認」。上段をこの2つだけにして、開いた瞬間に迷わず押せるようにしました。","グレージュとくすみピンク、アーチ型のモチーフで、写真がなくても上品なサロンの空気感が伝わるデザインにしています。"],"greeting":["友だち追加ありがとうございます♪ hair salon MIRUÉです。","はじめての方は、クーポンから全メニュー20%OFFでご予約いただけます。"],"areas":[{"en":"RESERVE","label":"ネット予約","note":"面積の6割以上を予約に使い、最優先の行動に","reply":{"en":"RESERVE","title":"ネット予約","text":"ご希望のメニューと日時を選んで、そのまま予約できます。","btn":"予約する"},"box":[0,0,66.67,55]},{"en":"COUPON","label":"クーポン","note":"チケット型のデザインで「得」をひと目で","reply":{"en":"COUPON","title":"クーポン","text":"初回のお客様は、全メニュー20%OFFでご利用いただけます。","btn":"クーポンを使う"},"box":[66.67,0,33.33,55]},{"en":"MENU","label":"メニュー・料金","note":"料金を先に見せて、予約前の不安を減らす","reply":{"en":"MENU","title":"メニュー・料金","text":"カット・カラー・パーマ・スパの料金一覧です。","btn":"メニューを見る"},"box":[0,55,33.33,45]},{"en":"STYLE","label":"ヘアスタイル","note":"仕上がりのイメージで来店を後押し","reply":{"en":"STYLE","title":"ヘアスタイル","text":"スタイリスト別のスタイル写真をご覧いただけます。","btn":"スタイルを見る"},"box":[33.33,55,33.33,45]},{"en":"ACCESS","label":"アクセス","note":"初来店でも迷わないよう地図を常設","reply":{"en":"ACCESS","title":"アクセス","text":"駅からの道順と、お店の外観写真をご案内します。","btn":"地図を見る"},"box":[66.67,55,33.33,45]}]},
+  {"tab":"歯科クリニック","src":"images/line-richmenu-dental.png","cat":"歯科医院・公式LINE","title":"歯科クリニック向け 公式LINE リッチメニュー","account":"はるかぜ歯科クリニック","avatar":"歯","barLabel":"メニュー","credit":"企画・設計・デザイン","desc":["診療中は電話に出られない歯科医院の悩みを、LINEのWEB予約で解決する設計。予約と問診票を上段にまとめ、来院までの手間を減らしています。","白とティールの清潔感ある配色に、黄色の予約ボタンだけを差し色に。ひと目で「押す場所」がわかるようにしました。"],"greeting":["友だち追加ありがとうございます。はるかぜ歯科クリニックです🦷","ご予約・問診票の入力は、下のメニューから24時間いつでも可能です。"],"areas":[{"en":"WEB","label":"WEB予約","note":"電話がつながらない時間の取りこぼしを防ぐ","reply":{"en":"WEB","title":"WEB予約","text":"ご希望の日時を選んでご予約ください。急患の方はお電話でご連絡ください。","btn":"予約する"},"box":[0,0,66.67,50]},{"en":"QUESTIONNAIRE","label":"WEB問診票","note":"来院前に入力してもらい、待ち時間を短縮","reply":{"en":"QUESTIONNAIRE","title":"WEB問診票","text":"ご来院前に入力いただくと、受付がスムーズになります。","btn":"問診票に入力する"},"box":[66.67,0,33.33,50]},{"en":"HOURS","label":"診療時間","note":"最も多い問い合わせを1タップで解決","reply":{"en":"HOURS","title":"診療時間","text":"平日・土曜の診療時間と休診日をご案内します。","btn":"診療時間を見る"},"box":[0,50,33.33,50]},{"en":"TREATMENT","label":"診療案内","note":"一般・小児・矯正など診療内容を整理","reply":{"en":"TREATMENT","title":"診療案内","text":"一般歯科・小児歯科・予防歯科・矯正歯科の内容です。","btn":"診療内容を見る"},"box":[33.33,50,33.33,50]},{"en":"ACCESS","label":"アクセス","note":"駐車場の有無までまとめて案内","reply":{"en":"ACCESS","title":"アクセス","text":"駅からの道順と、駐車場のご案内です。","btn":"地図を見る"},"box":[66.67,50,33.33,50]}]},
+  {"tab":"不動産","src":"images/line-richmenu-realestate.png","cat":"不動産会社・公式LINE","title":"不動産会社向け 公式LINE リッチメニュー","account":"イエノワ不動産","avatar":"家","barLabel":"メニュー","credit":"企画・設計・デザイン","desc":["「買う・借りる人」と「売る人」の両方が使うアカウントを想定。物件検索を夜の街並みのイラストで大きく見せ、売却査定だけをオレンジにして単価の高い入口を目立たせました。","下段には内見予約・新着物件に加えてスタッフ紹介を置き、「誰に相談するのか」が見える安心感をつくっています。"],"greeting":["友だち追加ありがとうございます。イエノワ不動産です🏠","物件探し・内見のご予約・売却のご相談まで、このLINEで承ります。"],"areas":[{"en":"SEARCH","label":"物件をさがす","note":"夜の街並みと検索窓で、押すと何ができるかを直感的に","reply":{"en":"SEARCH","title":"物件をさがす","text":"エリア・駅・間取りなどの条件から物件を探せます。","btn":"検索する"},"box":[0,0,66.67,56]},{"en":"VALUATION","label":"売却査定","note":"単価の高い売却の入口を、唯一のオレンジで強調","reply":{"en":"VALUATION","title":"無料売却査定","text":"住所と間取りを入力するだけで、査定額の目安をお届けします。","btn":"査定を依頼する"},"box":[66.67,0,33.33,56]},{"en":"VIEWING","label":"内見予約","note":"問い合わせから内見までを最短に","reply":{"en":"VIEWING","title":"内見予約","text":"物件名とご希望の日時を選んでください。担当者からご連絡します。","btn":"内見を予約する"},"box":[0,56,33.33,44]},{"en":"NEW ARRIVALS","label":"新着物件","note":"定期的に見に来る理由をつくる","reply":{"en":"NEW ARRIVALS","title":"新着物件","text":"今週入ったばかりのおすすめ物件です。","btn":"新着を見る"},"box":[33.33,56,33.33,44]},{"en":"STAFF","label":"スタッフ紹介","note":"誰に相談するかを先に見せて、安心感を","reply":{"en":"STAFF","title":"スタッフ紹介","text":"担当スタッフのプロフィールと、得意なエリアをご紹介します。","btn":"スタッフを見る"},"box":[66.67,56,33.33,44]}]},
+  {"tab":"学習塾","src":"images/line-richmenu-juku.png","cat":"個別指導塾・公式LINE","title":"学習塾向け 公式LINE リッチメニュー","account":"個別指導塾 ステップル","avatar":"ST","barLabel":"メニュー","credit":"企画・設計・デザイン","desc":["見るのは生徒ではなく保護者、という前提で設計。いちばん大事な体験授業はノートのページに蛍光ペンを引いたデザインにし、料金は付せんで目立たせました。","下段は色分けしたインデックスカード風。方眼紙の背景と文房具のモチーフで、勉強の場らしい親しみやすさを出しています。"],"greeting":["友だち追加ありがとうございます。個別指導塾 ステップルです✏️","無料体験授業のお申し込みや、料金のご確認は下のメニューからどうぞ。"],"areas":[{"en":"FREE TRIAL","label":"無料体験授業","note":"ノートのページに蛍光ペンの線。最優先の申込みを大きく","reply":{"en":"FREE TRIAL","title":"無料体験授業","text":"お子さまの学年とご希望の日時を選んでお申し込みください。","btn":"体験を申し込む"},"box":[0,0,66.67,57]},{"en":"PRICE","label":"料金","note":"保護者がいちばん知りたい情報を付せんで目立たせる","reply":{"en":"PRICE","title":"料金","text":"授業料・教材費・入塾金の一覧です。","btn":"料金を見る"},"box":[66.67,0,33.33,57]},{"en":"COURSE","label":"コース案内","note":"学年・目的別にコースを整理","reply":{"en":"COURSE","title":"コース案内","text":"小学生・中学生・高校生の学年別コースのご案内です。","btn":"コースを見る"},"box":[0,57,25,43]},{"en":"FLOW","label":"入塾の流れ","note":"手順を見せて、申込みのハードルを下げる","reply":{"en":"FLOW","title":"入塾までの流れ","text":"体験授業から入塾までの4ステップをご説明します。","btn":"流れを見る"},"box":[25,57,25,43]},{"en":"SCHOOL","label":"教室案内","note":"教室の雰囲気と通塾のしやすさを伝える","reply":{"en":"SCHOOL","title":"教室案内","text":"教室の写真・自習室・アクセスをご案内します。","btn":"教室を見る"},"box":[50,57,25,43]},{"en":"FOR PARENTS","label":"保護者の方へ","note":"面談・欠席連絡など、通塾後の窓口にも","reply":{"en":"FOR PARENTS","title":"保護者の方へ","text":"面談のご予約や欠席のご連絡はこちらから。","btn":"連絡する"},"box":[75,57,25,43]}]},
+  {"tab":"フィットネスジム","src":"images/line-richmenu-gym.png","cat":"24時間ジム・公式LINE","title":"フィットネスジム向け 公式LINE リッチメニュー","account":"BEATFIT 24","avatar":"BF","barLabel":"メニュー","credit":"企画・設計・デザイン","desc":["新規の「見学・体験」と、会員が毎日見る「混雑状況」を両立させた設計。新規獲得と会員の継続の両方にLINEを使える構成です。","黒とネオンライム、斜めのラインとイタリック体で、トレーニングの勢いとスピード感を表現しました。"],"greeting":["友だち追加ありがとうございます！BEATFIT 24です💪","見学・無料体験のご予約は、下のメニューからどうぞ。"],"areas":[{"en":"FREE TRIAL","label":"見学・無料体験","note":"画面の6割を使い、斜めのラインで勢いを出す","reply":{"en":"FREE TRIAL","title":"見学・無料体験","text":"ご希望の日時を選んでください。ウェアとシューズは無料でお貸しします。","btn":"体験を予約する"},"box":[0,0,58,100]},{"en":"PRICE","label":"料金プラン","note":"月額をすぐ確認できる位置に","reply":{"en":"PRICE","title":"料金プラン","text":"月会費・入会金・各種オプションの一覧です。","btn":"プランを見る"},"box":[58,0,42,33.33]},{"en":"MACHINES","label":"マシン・設備","note":"設備の充実度で比較検討に勝つ","reply":{"en":"MACHINES","title":"マシン・設備","text":"設置しているマシンと設備の一覧です。","btn":"設備を見る"},"box":[58,33.33,42,33.34]},{"en":"STATUS","label":"混雑状況","note":"会員が毎日開く理由をつくり、退会を防ぐ","reply":{"en":"STATUS","title":"混雑状況","text":"現在の混雑状況と、時間帯別の目安です。","btn":"混雑状況を見る"},"box":[58,66.67,42,33.33]}]},
+  {"tab":"介護の採用","src":"images/line-richmenu-care-recruit.png","cat":"介護施設・採用LINE","title":"介護施設 採用向け 公式LINE リッチメニュー","account":"あかりケア 採用","avatar":"あ","barLabel":"メニュー","credit":"企画・設計・デザイン","desc":["求職者が応募前に知りたいこと（職場の雰囲気・条件・不安の解消）を6つのボタンに整理し、最後の「応募する」だけをオレンジにして行動をはっきりさせました。","上部の帯で見学・体験会を告知し、いきなり応募するのはハードルが高い人の入口に。お日さまのオリジナルキャラクターで、介護の現場のあたたかさを表現しています。"],"greeting":["友だち追加ありがとうございます☀️ あかりケア採用担当です。","見学・お仕事体験会を開催中です。気になることは、下のメニューからどうぞ。"],"areas":[{"en":"EVENT","label":"見学・お仕事体験会","note":"上部の帯でイベントを告知し、応募前の接点をつくる","reply":{"en":"EVENT","title":"見学・お仕事体験会","text":"施設見学とお仕事体験の日程です。ご希望の日を選んでください。","btn":"体験会に申し込む"},"box":[0,0,52.8,17.79]},{"en":"VOICE","label":"先輩スタッフの声","note":"実際に働くスタッフの本音で、職場の雰囲気を伝える","reply":{"en":"VOICE","title":"先輩スタッフの声","text":"先輩スタッフに、仕事のやりがいや職場の雰囲気を聞きました。","btn":"インタビューを見る"},"box":[1.76,19.93,31.2,37.66]},{"en":"JOBS","label":"求人情報","note":"職種・雇用形態ごとに条件をまとめる","reply":{"en":"JOBS","title":"求人情報","text":"介護職・看護職・送迎ドライバーの募集要項です。","btn":"求人を見る"},"box":[34.4,19.93,31.2,37.66]},{"en":"CHECK","label":"働き方診断","note":"質問に答えるだけで、合う働き方がわかる入口","reply":{"en":"CHECK","title":"働き方診断","text":"5つの質問に答えると、あなたに合う働き方がわかります。","btn":"診断をはじめる"},"box":[67.04,19.93,31.2,37.66]},{"en":"FACILITY","label":"施設のご紹介","note":"施設の写真で、働く場所をイメージしてもらう","reply":{"en":"FACILITY","title":"施設のご紹介","text":"施設の様子と、1日の流れをご紹介します。","btn":"施設を見る"},"box":[1.76,59.73,31.2,37.66]},{"en":"FAQ","label":"よくある質問","note":"資格・夜勤・休みなど、応募前の不安を解消","reply":{"en":"FAQ","title":"よくある質問","text":"資格がなくても大丈夫？夜勤はある？など、よくある質問です。","btn":"質問を見る"},"box":[34.4,59.73,31.2,37.66]},{"en":"ENTRY","label":"応募する","note":"唯一のオレンジで、最終的な行動をはっきりと","reply":{"en":"ENTRY","title":"応募する","text":"お名前と希望の職種を入力するだけで応募できます。","btn":"応募フォームへ"},"box":[67.04,59.73,31.2,37.66]}]},
+  {"tab":"動物病院","src":"images/line-richmenu-vet.png","cat":"動物病院・公式LINE（タブ切替型）","title":"動物病院向け 公式LINE リッチメニュー","account":"ことのは動物病院","avatar":"猫","barLabel":"メニュー","credit":"企画・設計・デザイン","desc":["上部のタブでメニューを切り替えられる「タブ切替型」。1枚に詰め込まず、「予約する」と「病院について」を分けることで、ボタンを大きく押しやすくしました。上のタブを押すと切り替わります。","予約タブでは①WEB順番予約 → ②問診票と番号と矢印で順番を示し、初めての方には「はじめに」のリボンで受診の流れを案内。オリジナルのねこ先生で親しみやすさを出しています。"],"greeting":["友だち追加ありがとうございます🐾 ことのは動物病院です。","順番予約・問診票は「予約する」タブ、病院の情報は「病院について」タブからどうぞ。"],
+   "pages":[{"src":"images/line-richmenu-vet.png","areas":[...VET_TABS,{"en":"RESERVE","label":"WEB順番予約","note":"①の番号と「まずはここから」で、最初にやることを明示","reply":{"en":"RESERVE","title":"WEB順番予約","text":"来院前に順番を取っておけば、待合室で長く待たずに済みます。","btn":"順番を取る"},"box":[1.44,13.05,38.4,77.7]},{"en":"QUESTIONNAIRE","label":"WEB問診票","note":"①→②の矢印で、予約の次にやることへ誘導","reply":{"en":"QUESTIONNAIRE","title":"WEB問診票","text":"ペットの名前・症状・いつからかを入力してください。","btn":"問診票を書く"},"box":[42.4,13.05,56.16,35.59]},{"en":"FIRST","label":"はじめての方へ","note":"「はじめに」のリボンで初診の人を案内","reply":{"en":"FIRST","title":"はじめての方へ","text":"初めての方向けに、受付から会計までの流れをご案内します。","btn":"流れを見る"},"box":[42.4,50.77,17.97,39.98]},{"en":"CALENDAR","label":"診療日カレンダー","note":"休診日をひと目で確認","reply":{"en":"CALENDAR","title":"診療日カレンダー","text":"今月の診療日と休診日のカレンダーです。","btn":"カレンダーを見る"},"box":[61.49,50.77,17.97,39.98]},{"en":"ANIMALS","label":"診療できる動物・科目","note":"犬・猫以外も診られるかを先に伝える","reply":{"en":"ANIMALS","title":"診療できる動物・科目","text":"犬・猫・うさぎ・小鳥など、診療できる動物と科目のご案内です。","btn":"一覧を見る"},"box":[80.59,50.77,17.97,39.98]}]},
+            {"src":"images/line-richmenu-vet-about.png","areas":[...VET_TABS,{"en":"DOCTOR","label":"院長あいさつ","note":"獣医師の経歴と、診療の方針","reply":{"en":"DOCTOR","title":"院長あいさつ","text":"院長のプロフィールと、診療で大切にしていることです。","btn":"あいさつを読む"},"box":[1.44,13.05,47.92,37.9]},{"en":"INSIDE","label":"院内のご紹介","note":"犬と猫で分かれた待合室・処置室","reply":{"en":"INSIDE","title":"院内のご紹介","text":"犬と猫で分かれた待合室や、診察室の様子をご紹介します。","btn":"院内を見る"},"box":[50.64,13.05,47.92,37.9]},{"en":"ACCESS","label":"アクセス・駐車場","note":"駐車場6台・駅から徒歩5分","reply":{"en":"ACCESS","title":"アクセス・駐車場","text":"病院までの道順と、駐車場のご案内です。","btn":"地図を見る"},"box":[1.44,52.85,47.92,37.9]},{"en":"PRICE","label":"料金の目安","note":"ワクチン・健康診断などの目安","reply":{"en":"PRICE","title":"料金の目安","text":"ワクチン・健康診断・避妊去勢手術などの料金の目安です。","btn":"料金を見る"},"box":[50.64,52.85,47.92,37.9]}]}]}
+];
+
 const STRENGTHS = [
   {t:"課題から逆算する企画力", d:"新規客がほしい、客単価を上げたい、リピートを増やしたい。まずクライアントの売上課題を整理し、誰に何をしてほしいのかを決めてから組み立てます。迷ったときは、ユーザーの反応を検証して決めます。", c:["udon","corn","monokoto"]},
   {t:"紙からWeb・ECへつなぐ導線設計", d:"チラシは配って終わりにせず、ECサイトは見た目だけで終わらせません。QRコードの位置、価格や注文手順の見せ方、商品ページの話の順番まで設計し、見た人が申込み・購入に進む流れをつくります。", c:["gyoza","noguchi","hata"]},
@@ -736,6 +950,76 @@ const PROCESS = [
   $("#logoProc").innerHTML = `<h3>${esc(P.title)}</h3><p>${esc(P.desc)}</p>
     <div class="logo-row">${P.items.map((x,i) => `<button class="logo-tile${x.adopted?" adopted":""}" data-lb="proc" data-i="${i}">${img(x.src, "皐月屋 伏見宿 ロゴ"+x.cap)}<span>${x.adopted?'<span class="badge">採用</span>':""}${esc(x.cap)}</span></button>`).join("")}</div>`;
   $("#logoGrid").innerHTML = DATA.logos.map((x,i) => `<button class="logo-tile rv${i%4?" d"+Math.min(i%4,3):""}" data-lb="logos" data-i="${i}">${img(x.src, x.cap+" ロゴ")}<span>${esc(x.cap)}</span></button>`).join("");
+
+  /* ---- LINE rich menu (phone mockup / 複数対応) ---- */
+  const LNS = DATA.line || [];
+  if (LNS.length && $("#lineBlock")) {
+    const now = "18:00";
+    const botRow = (LN, html, cls="") => `<div class="l-row ${cls}"><span class="av" aria-hidden="true">${esc(LN.avatar)}</span><div><div class="who">${esc(LN.account)}</div><div style="display:flex;gap:5px;align-items:flex-end">${html}<span class="l-time">${now}</span></div></div></div>`;
+    const meRow = (t, cls="") => `<div class="l-row me ${cls}"><div class="l-bub">${esc(t)}</div><span class="l-time"><span>既読</span>${now}</span></div>`;
+    const card = r => `<div class="l-card"><div class="hd"><b>${esc(r.en)}</b>${esc(r.title)}</div><p>${esc(r.text)}</p><span class="bt">${esc(r.btn)}</span></div>`;
+    LB_SETS.line = LNS.map(x => ({src:x.src, cap:x.title + "（リッチメニュー画像）"}));
+    const ICONS = `<svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.3-1.4A10.6 10.6 0 0 0 8 .3 10.6 10.6 0 0 0 .7 3.2L2 4.6a8.7 8.7 0 0 1 6-2.4Zm0 3.7c1.3 0 2.5.5 3.4 1.3l1.3-1.4A7 7 0 0 0 8 4a7 7 0 0 0-4.7 1.8l1.3 1.4C5.5 6.4 6.7 5.9 8 5.9Zm0 3.6c-.6 0-1.1.2-1.5.6L8 11.7l1.5-1.6c-.4-.4-.9-.6-1.5-.6Z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.6"/><rect x="24.6" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg>`;
+    let cur = 0, page = 0, busy = false;
+    const pageOf = (LN, p) => LN.pages ? LN.pages[p] : LN;
+    const menuInner = (LN, p) => { const P = pageOf(LN, p);
+      return img(P.src, LN.title, false) + (P.areas || []).map((a,i) => `<button class="hot" data-line="${i}" style="left:${a.box[0]}%;top:${a.box[1]}%;width:${a.box[2]}%;height:${a.box[3]}%" aria-label="${esc(a.label)}"></button>`).join(""); };
+    const render = n => {
+      cur = n; page = 0; const LN = LNS[n], areas = LN.areas || (LN.pages ? LN.pages[0].areas.filter(a => a.note) : []);
+      $("#lineBlock").innerHTML = `
+        <div class="rv in">
+          <div class="lphone" role="img" aria-label="${esc(LN.title)}をスマホのトーク画面に表示したイメージ">
+            <div class="lscreen">
+              <span class="island" aria-hidden="true"></span>
+              <div class="l-status" aria-hidden="true"><span>9:41</span><span class="ic">${ICONS}</span></div>
+              <div class="l-head"><span class="back" aria-hidden="true">‹</span><span class="name">${esc(LN.account)}<small aria-hidden="true"></small></span>
+                <span class="acts" aria-hidden="true">${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}${svg('<path d="M5 7h14M5 12h14M5 17h14"/>')}</span></div>
+              <div class="l-chat" id="lChat" aria-live="polite">
+                <span class="l-date">今日</span>
+                ${(LN.greeting || []).map(t => botRow(LN, `<div class="l-bub">${esc(t)}</div>`)).join("")}
+              </div>
+              <div class="l-rich">
+                <div class="menu">${menuInner(LN, 0)}</div>
+                <div class="l-bar">${svg('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 15h10"/>')}<span>${esc(LN.barLabel || "メニュー")}</span></div>
+                <div class="l-home" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="line-body rv in">
+          <span class="cat">${esc(LN.cat)}</span><h3>${esc(LN.title)}</h3>
+          <dl class="kv"><dt>担当</dt><dd>${esc(LN.credit)}</dd></dl>
+          ${(LN.desc || []).map(p => `<p>${esc(p)}</p>`).join("")}
+          ${areas.length ? `<ul class="areas">${areas.map(a => `<li><b>${esc(a.en)}</b>${esc(a.note)}</li>`).join("")}</ul>` : ""}
+          <button class="btn btn-line btn-s zoombtn" data-lb="line" data-i="${n}">メニュー画像を拡大 ⤢</button>
+        </div>`;
+      busy = false;
+    };
+    // 2件以上でタブを表示
+    if (LNS.length > 1) {
+      $("#lineTabs").hidden = false;
+      $("#lineTabs").innerHTML = `<span class="lbl">INDUSTRY</span>` + LNS.map((x,i) => `<button class="l-tab" role="tab" aria-selected="${i===0}" data-ltab="${i}"><i>${String(i+1).padStart(2,"0")}</i>${esc(x.tab || x.account)}</button>`).join("");
+      $("#lineTabs").addEventListener("click", e => {
+        const t = e.target.closest("[data-ltab]"); if (!t) return;
+        $$("[data-ltab]").forEach(b => b.setAttribute("aria-selected", b === t));
+        render(+t.dataset.ltab);
+        const tb = $("#lineTabs"); if (tb.scrollWidth > tb.clientWidth) tb.scrollTo({left: t.offsetLeft - (tb.clientWidth - t.offsetWidth)/2, behavior:"smooth"});
+      });
+    }
+    $("#lineBlock").addEventListener("click", e => {
+      const b = e.target.closest("[data-line]"); if (!b || busy) return;
+      const LN = LNS[cur], a = pageOf(LN, page).areas[+b.dataset.line], chat = $("#lChat");
+      if (a.page != null) { if (a.page !== page) { page = a.page; $(".l-rich .menu").innerHTML = menuInner(LN, page); } return; }
+      busy = true;
+      chat.insertAdjacentHTML("beforeend", meRow(a.label, "l-new"));
+      chat.scrollTo({top: chat.scrollHeight, behavior: "smooth"});
+      setTimeout(() => {
+        chat.insertAdjacentHTML("beforeend", botRow(LN, card(a.reply), "l-new"));
+        chat.scrollTo({top: chat.scrollHeight, behavior: "smooth"}); busy = false;
+      }, 650);
+    });
+    render(0);
+  }
 
   /* ---- Case modal ---- */
   const modal = $("#caseModal"); let cur = 0;
